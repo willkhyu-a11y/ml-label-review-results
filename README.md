@@ -25,3 +25,21 @@ I built a model to forecast 16 days of sales across 54 grocery stores using hist
 I built a predictor to test whether information from earnings reports and calls could help explain how stocks react to earnings announcements. I trained on earlier announcements and replayed later events against a benchmark based on earnings surprises alone.
 
 In a historical smoke test, the predictor returned distinct outputs on three events: **0.512 for ACN, 0.468 for AYI, and 0.478 for MKC**. These outputs verified that the model wasn't returning the same fallback value for every event. They are model predictions, so they do not measure live accuracy or competition rank.
+
+
+## Inventory-Aware Market Making with Queue Priority
+
+I compared fixed quotes, pausing the side that would increase inventory, and shifting quotes to encourage trades that reduce inventory. The synthetic replay models volume ahead of each quote, partial fills, and loss of queue priority when a quote is repriced. I evaluated the policies on 240 held-out sessions per order-flow regime.
+
+| Order flow | Mean peak inventory, fixed → skew | Mean P&L change vs. fixed (ticks) |
+| --- | ---: | ---: |
+| Mixed | 18.22 → 6.03 (−67%) | +19.45 |
+| Persistent | 21.91 → 6.49 (−70%) | −4.14 |
+
+Skew reduced peak inventory in both regimes. In persistent flow, the approximate 95% confidence interval for the P&L difference was −22.14 to +13.87 ticks. These results come from synthetic order flow.
+
+## FinTech Society Trading Simulator
+
+I designed the simulated execution engine for a team project where strategies trade with virtual funds across multiple venues. My design covers order submission and cancellation, partial fills across price levels, trading fees, and how each fill updates available and reserved balances.
+
+In a worked example, a two-unit limit buy reserves 200.20 USDT. One unit fills at 99 USDT plus a fee. Cancelling the remaining unit releases its reserve and leaves a balance of 200.901 USDT plus the one unit bought. This example checks the accounting in the design specification.
